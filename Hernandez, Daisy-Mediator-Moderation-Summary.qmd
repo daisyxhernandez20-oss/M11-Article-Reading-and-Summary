@@ -1,0 +1,169 @@
+---
+title: "M11 Article Reading and Summary: Mediator and Moderator Variables"
+subtitle: "Baron and Kenny (1986), The Moderator–Mediator Variable Distinction"
+author: "Daisy Hernandez"
+date: today
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    toc-location: left
+    number-sections: true
+    theme: cosmo
+    embed-resources: true
+    code-fold: true
+editor: visual
+---
+
+# Article Reference
+
+Baron, Reuben M., and David A. Kenny (1986), "The Moderator–Mediator Variable Distinction in Social Psychological Research: Conceptual, Strategic, and Statistical Considerations," *Journal of Personality and Social Psychology*, 51 (6), 1173–1182. <https://doi.org/10.1037/0022-3514.51.6.1173>
+
+# Why This Article Matters
+
+Researchers in psychology and marketing often used the words "moderator" and "mediator" as if they meant the same thing. Baron and Kenny argue that the two are different in what they mean, how a study should be designed around them, and how they are tested statistically. The article became one of the most cited papers in the social sciences, and its "causal steps" approach to mediation was the standard method for decades. Knowing it is still useful because newer methods (bootstrapped indirect effects, PROCESS macro, SEM) were built as improvements on this framework.
+
+# Key Definitions
+
+|   | **Moderator** | **Mediator** |
+|------------------------|------------------------|------------------------|
+| Core question | **When** or **for whom** does X affect Y? | **How** or **why** does X affect Y? |
+| Role | Changes the **direction or strength** of the X to Y relationship | **Carries** the effect of X to Y (the mechanism) |
+| Position in the model | Sits outside the causal chain and interacts with X | Sits inside the causal chain: X → M → Y |
+| Typical timing | Usually a stable trait or condition measured or manipulated alongside X | Happens after X and before Y |
+| Relationship to X | Ideally **uncorrelated** with X and Y | **Should be caused by** X |
+| Statistical test | Interaction term (X × Z) | Series of regressions / indirect effect (a × b) |
+| When to look for it | When the X to Y effect is weak or inconsistent across studies | When there is already a strong X to Y effect and you want to explain it |
+
+: Moderator vs. mediator summary
+
+## Moderator
+
+A moderator is a qualitative (for example, gender, race, class) or quantitative (for example, level of reward) variable that affects the **direction and/or strength** of the relation between an independent (predictor) variable and a dependent (criterion) variable. In ANOVA terms, moderation is an **interaction** between the focal predictor and the moderator.
+
+## Mediator
+
+A mediator represents the **generative mechanism** through which the focal independent variable is able to influence the dependent variable. The authors connect mediation to the classic stimulus, organism, response (S‑O‑R) idea: the mediator is the internal process of the "organism" that turns a stimulus into a response.
+
+# Moderation in Detail
+
+## Path model
+
+```{mermaid}
+flowchart LR
+  X[Predictor X] --> Y[Outcome Y]
+  Z[Moderator Z] --> Y
+  XZ[X × Z interaction] --> Y
+```
+
+Moderation is supported when the **interaction path (X × Z → Y) is significant**. The main effects of X and Z may or may not be significant, and they are not the focus of the test.
+
+## Four analysis cases by measurement level
+
+Baron and Kenny show that the right test depends on whether X and the moderator are categorical or continuous.
+
+1.  **Categorical moderator, categorical X:** Use a 2 × 2 ANOVA. Moderation is the interaction term.
+2.  **Categorical moderator, continuous X:** Estimate the regression slope of Y on X separately within each moderator group and test whether the slopes differ. The authors warn against **comparing correlations** across groups because correlations are affected by differences in variance and measurement error across groups, while slopes (unstandardized regression coefficients) are not.
+3.  **Continuous moderator, categorical X:** Consider how the effect of X changes as a function of the moderator. The change can be linear (tested with the product term), quadratic, or a step function (the effect appears only above some threshold). Dichotomizing the moderator at the median is discouraged because it throws away information and reduces power.
+4.  **Continuous moderator, continuous X:** Use multiple regression with the product term X × Z. Again, the researcher should think about whether the moderating effect is linear, quadratic, or a step function.
+
+## Important notes on moderation
+
+- Moderators are best when they are **uncorrelated** with both X and Y, so the interaction can be interpreted cleanly.
+- **Measurement error** in X or the moderator reduces power to detect the interaction, so reliable measures matter.
+- A moderator relationship is often a good next step when an expected effect is **weak or inconsistent**, because it may hold only for some people or conditions.
+
+# Mediation in Detail
+
+## Path model
+
+```{mermaid}
+flowchart LR
+  X[Independent variable X] -->|path a| M[Mediator M]
+  M -->|path b| Y[Outcome Y]
+  X -->|path c| Y
+```
+
+- **Path a:** effect of X on the mediator
+- **Path b:** effect of the mediator on Y, controlling for X
+- **Path c:** effect of X on Y (total effect); **c′** is this path after M is added (direct effect)
+
+## The causal steps approach (three regression equations)
+
+Baron and Kenny recommend estimating three regressions:
+
+$$
+\text{(1)}\quad M = i_1 + aX + e_1
+$$
+
+$$
+\text{(2)}\quad Y = i_2 + cX + e_2
+$$
+
+$$
+\text{(3)}\quad Y = i_3 + c'X + bM + e_3
+$$
+
+Mediation is supported when all of these hold:
+
+1.  X significantly affects the mediator in equation 1 (path **a**).
+2.  X significantly affects Y in equation 2 (path **c**).
+3.  The mediator significantly affects Y in equation 3 while controlling for X (path **b**).
+4.  The effect of X on Y is **smaller in equation 3 than in equation 2** (c′ less than c).
+
+**Full (perfect) mediation:** X no longer has any effect on Y once M is controlled (c′ is essentially zero).
+
+**Partial mediation:** c′ is reduced but still significant, which suggests other mediators may also be operating. The authors note that in psychology, where effects usually have many causes, partial mediation is the more realistic expectation.
+
+## Testing the indirect effect
+
+The indirect effect is the product **a × b**. Baron and Kenny present an approximate standard error for testing whether it is significant (a version of the Sobel test):
+
+$$
+SE_{ab} = \sqrt{b^2 s_a^2 + a^2 s_b^2 + s_a^2 s_b^2}
+$$
+
+where $s_a$ and $s_b$ are the standard errors of a and b. Dividing $ab$ by $SE_{ab}$ gives a z statistic.
+
+## Threats to mediation analysis
+
+- **Measurement error in the mediator:** an unreliable mediator causes path **b** to be **underestimated** and path **c′** to be **overestimated**. This makes mediation look weaker than it really is. The authors recommend **multiple indicators** of the mediator and **latent variable / structural equation modeling** to correct for this.
+- **Reverse causation / feedback:** the outcome could cause the mediator rather than the other way around. Design (timing of measurement, manipulation) and theory are needed to rule this out.
+- **Omitted variables:** a third variable that causes both M and Y can create a false mediation pattern.
+
+# Combining Moderation and Mediation
+
+The article also explains how the two ideas can work together.
+
+- **Mediated moderation:** an interaction between X and a moderator on Y happens **because** the interaction affects a mediator, which then affects Y. Test it by showing the X × Z interaction affects M, M affects Y, and the X × Z effect on Y shrinks when M is controlled.
+- **Moderated mediation:** the strength of a mediation path (a or b) **depends on** the level of a moderator. For example, the mechanism may only operate for some groups.
+- A variable can **shift roles** depending on the research question. Something that first shows up as a moderator may later be explained by a mediating process.
+
+# Strategic and Design Guidance
+
+- Decide **before collecting data** whether a third variable is a moderator or a mediator, because the role determines measurement timing, design, and analysis.
+- For mediation, measure the mediator **after** X and **before** Y when possible, and consider manipulating X experimentally so its direction of influence is clear.
+- Use **reliable, multiple measures** of mediators and moderators.
+- Avoid splitting continuous variables into groups (median splits) when testing moderation.
+
+# Applying the Ideas to Marketing / Customer Analytics
+
+These concepts transfer directly to the customer analytics and survey research work in the MSDM program:
+
+- **Moderator example:** the effect of a discount (X) on purchase intention (Y) may be stronger for price sensitive customers than for brand loyal customers. Price sensitivity is a moderator, tested with a discount × price sensitivity interaction.
+- **Mediator example:** a social media campaign (X) may increase purchases (Y) **because** it increases brand awareness (M). Brand awareness is the mediator.
+- **Moderated mediation example:** the campaign to awareness to purchase path may only work for younger followers, so age moderates the mediation.
+
+# Key Takeaways for Future Reference
+
+1.  Moderator = **when / for whom**; mediator = **how / why**.
+2.  Moderation is tested with an **interaction term**; mediation is tested with a **series of regressions** and the **indirect effect a × b**.
+3.  Compare **slopes, not correlations**, when testing moderation across groups.
+4.  Mediation requires a significant a and b, and c′ smaller than c; full mediation means c′ is about zero.
+5.  **Measurement error** biases mediation results, so use multiple indicators and SEM when possible.
+6.  Later research (for example, Zhao, Lynch, and Chen 2010; Hayes 2013) relaxed the requirement that c be significant and replaced the Sobel test with **bootstrapped confidence intervals**, but those methods build directly on this article.
+
+# Appendix
+
+- **GitHub Repository:** <https://github.com/daisyxhernandez20-oss/M11-Article-Reading-and-Summary>
+- **GitHub Pages:** `https://daisyxhernandez20-oss.github.io/M11-Article-Reading-and-Summary/Hernandez,%20Daisy-Mediator-Moderation-Summary.html`
